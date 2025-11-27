@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel='stylesheet' href="styles.css"/>
+</head>
+<body>
+<div id="projects-page">
+        <header>
+            <nav>
+                <a href="index.html" class="logo">KRITIKA</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="education.html">Education</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contact.html">Contact</a>
+                    <div class="color-theme">
+                    <span class="material-symbols-outlined icon" id="toggle-color">routine</span>
+                </div>
+                </div>
+            </nav>
+        </header>
+
+
+        <main>
+            <div class="container">
+                <h1 class="page-title">Projects</h1>
+
+
+
+
+<div class="project-card" data-url="https://kritikaaa005.github.io/To-Do/">
+    <h3>To-Do List</h3>
+    <p>A productivity application that helps users organize their tasks.</p>
+    <p class="tech-stack">Tech Stack: HTML, CSS, JavaScript</p>
+</div>
+
+<div class="project-card" data-url="https://kritikaaa005.github.io/Pomodoro/">
+    <h3>Pomodoro</h3>
+    <p>A site that provides timer for you to focus.</p>
+    <p class="tech-stack">Tech Stack: HTML, CSS, JavaScript</p>
+</div>
+
+<div class="project-card">
+    <h3>Period Tracking Site</h3>
+    <p>A fully functional site that allows women to track and predict their period dates while educating them on basic menstrual hygiene.</p>
+    <p class="tech-stack">Tech Stack: HTML, CSS, JavaScript, FastApi</p>
+</div>
+
+<div class="project-card">
+    <h3>Weather Dashboard</h3>
+    <p>An interactive weather application that displays current weather conditions and forecasts for multiple locations.</p>
+    <p class="tech-stack">Tech Stack: HTML, CSS, JavaScript, Weather API</p>
+</div>
+
+
+                
+            </div>
+        </main>
+<script>const projectCards = document.querySelectorAll('.project-card[data-url]');
+
+projectCards.forEach(card => {
+    card.addEventListener('click', function() {
+        const url = this.getAttribute('data-url');
+        if (url) {
+            window.location.href = url;
+        }
+    });
+});</script>
+
+        <footer>
+            <p>&copy; 2024 Kritika. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src ="script.js">
+    </script>
+</body>
+</html>

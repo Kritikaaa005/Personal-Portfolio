@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kritika - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel ='stylesheet' href ='styles.css'/>
+</head>
+<body>
+   <header>
+            <nav>
+                <a href="index.html" class="logo">KRITIKA</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="education.html">Education</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="contact.html">Contact</a>
+                    <div class="color-theme">
+                    <span class="material-symbols-outlined icon" id="toggle-color">routine</span>
+                </div>
+                </div>
+            </nav>
+        </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Hi, I'm Kritika!</h1>
+                <h2>Welcome to My Portfolio!</h2>
+                <p>
+                    I'm a developer and creative thinker who loves building functional web applications that often caters to women. 
+                    With a keen eye for design and a dedication to clean code, I strive to create projects that make a difference.
+                </p>
+                <p>
+                    I believe in pushing myself and making something that creates an impact.
+                    Let's come together to create things that bring a change and uplifts people.
+                </p>
+            </div>
+            <div class="photo-container">
+                <div class="photo-wrapper">
+                    <img src="Kritika.jpeg" alt="Kritika">
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills-section">
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="skill">
+                <p>HTML</p>
+                <div class="skill-bar">
+                    <div class="skill-level" data-level="99"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>CSS</p>
+                <div class="skill-bar">
+                    <div class="skill-level" data-level="85"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>JavaScript</p>
+                <div class="skill-bar">
+                    <div class="skill-level" data-level="75"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>MySQL</p>
+                <div class="skill-bar">
+                    <div class="skill-level" data-level="75"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>FastApi</p>
+                <div class="skill-bar">
+                    <div class="skill-level" data-level="60"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<section id="media-section" class="media-section">
+    <h2 class="section-title">Media Showcase</h2>
+
+    <div class="media-wrapper">
+
+        <!-- VIDEO -->
+        <video width="350" controls>
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+
+        <!-- AUDIO -->
+        <audio controls>
+            <source src="audio.mp3" type="audio/mp3">
+            Your browser does not support HTML5 audio.
+        </audio>
+
+        <!-- CANVAS -->
+        <canvas id="myCanvas" width="300" height="200" style="border:2px solid #ff69b4; border-radius:10px;"></canvas>
+
+    </div>
+</section>
+
+<section id="slider-section" class="slider-section">
+    <h2 class="section-title">Image Slider</h2>
+
+    <div class="slider">
+        <div class="slides">
+            <img src="img1.jpg" class="slide active">
+            <img src="img2.jpg" class="slide">
+            <img src="img3.jpg" class="slide">
+        </div>
+
+        <button id="prev">⟨</button>
+        <button id="next">⟩</button>
+    </div>
+<script>
+    // Skill bar animation
+    function animateSkillBars() {
+        const skillLevels = document.querySelectorAll('.skill-level');
+        
+        skillLevels.forEach(skill => {
+            const level = skill.getAttribute('data-level');
+            skill.style.width = level + '%';
+        });
+    }
+
+    window.addEventListener('load', () => {
+        setTimeout(animateSkillBars, 500);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateSkillBars();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    const skillsSection = document.querySelector('.skills-section');
+    if (skillsSection) {
+        observer.observe(skillsSection);
+    }
+
+    // IMAGE SLIDER - ADD THIS PART
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let currentIndex = 0;
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            if (i === index) {
+                slide.classList.add('active');
+            } else {
+                slide.classList.remove('active');
+            }
+        });
+    }
+
+    function nextSlide() {
+        currentIndex++;
+        if (currentIndex >= slides.length) {
+            currentIndex = 0;
+        }
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        currentIndex--;
+        if (currentIndex < 0) {
+            currentIndex = slides.length - 1;
+        }
+        showSlide(currentIndex);
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    showSlide(0);
+</script>
+</section>
+
+    <footer>
+        <p>&copy; 2024 Kritika. All rights reserved.</p>
+    </footer>
+<script src = 'script.js'></script>
+   
+
+        
+</body>
+</html>
